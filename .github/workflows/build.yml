@@ -1,0 +1,29 @@
+
+name: Join Everest Launcher ZIP
+
+on:
+  workflow_dispatch:
+
+jobs:
+  join:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download repository files
+        uses: actions/checkout@v4
+
+      - name: Join ZIP parts
+        run: |
+          cat Everest-Launcher-project.zip.part00 \
+              Everest-Launcher-project.zip.part01 \
+              > Everest-Launcher-project.zip
+
+      - name: Extract project
+        run: |
+          unzip Everest-Launcher-project.zip -d Everest-Launcher
+
+      - name: Upload extracted project
+        uses: actions/upload-artifact@v4
+        with:
+          name: Everest-Launcher-Extracted
+          path: Everest-Launcher/
+          
